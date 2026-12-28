@@ -1,617 +1,405 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CIREMAI - Cek Informasi Remisi dan Integrasi Digital | Lapas Kelas IIA Kuningan</title>
-<style>
-  :root {
-    --navy-dark: #0f2240;
-    --navy-med: #1a365d;
-    --gold: #d4af37;
-    --bg-light: #f4f6f9;
-    --text-dark: #1e293b;
-    --text-muted: #64748b;
-    --row-alt: #f8fafc;
-    --border-gray: #cbd5e1;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Tata Usaha - Lapas Kelas IIA Kuningan</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-dark: #0b192c;
+      --bg-mid: #102a43;
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f3e5ab;
+      --accent-blue: #3b82f6;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-  body {
-    background-color: var(--bg-light);
-    color: var(--text-dark);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  header {
-    background-color: var(--navy-dark);
-    border-bottom: 5px solid var(--gold);
-    padding: 12px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .header-title h1 {
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-  }
-
-  .header-title p {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: 3px;
-    letter-spacing: 0.4px;
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .sync-badge {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(212, 175, 55, 0.5);
-    color: #e2e8f0;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 11px;
-    text-align: right;
-    line-height: 1.3;
-  }
-
-  .sync-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: #4ade80;
-    margin-right: 5px;
-  }
-
-  .sync-dot.syncing {
-    background-color: #facc15;
-  }
-
-  .badge-gratis {
-    background-color: #166534;
-    border: 1.5px solid #86efac;
-    color: #ffffff;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  .controls-bar {
-    padding: 10px 24px 8px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-
-  .search-wrapper {
-    position: relative;
-    flex: 1;
-    max-width: 500px;
-  }
-
-  .search-wrapper input {
-    width: 100%;
-    padding: 8px 36px 8px 14px;
-    font-size: 13px;
-    border: 2px solid var(--navy-med);
-    border-radius: 6px;
-    background: #ffffff;
-    color: var(--text-dark);
-    outline: none;
-  }
-
-  .search-wrapper input:focus {
-    border-color: var(--gold);
-  }
-
-  .clear-btn {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: #e2e8f0;
-    border: none;
-    color: var(--text-dark);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 4px;
-    cursor: pointer;
-    display: none;
-  }
-
-  .status-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--navy-dark);
-    font-weight: 600;
-  }
-
-  .pill-indicator {
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 11.5px;
-    font-weight: 700;
-  }
-
-  .pill-indicator.paused {
-    background: #fef3c7;
-    color: #b45309;
-    border-color: #fde68a;
-  }
-
-  .btn-action {
-    background: var(--navy-dark);
-    color: #ffffff;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .btn-action:hover {
-    background: var(--navy-med);
-  }
-
-  /* Table Container (Unified Horizontal & Vertical Scroll for Mobile & Desktop) */
-  .table-section {
-    flex: 1;
-    margin: 0 24px 10px 24px;
-    background: #ffffff;
-    border: 1px solid var(--border-gray);
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-  }
-
-  .table-scroll-x {
-    flex: 1;
-    width: 100%;
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    position: relative;
-  }
-
-  .table-scroll-x::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .table-scroll-x::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 3px;
-  }
-
-  /* 11 Kolom Gabungan DataWBP + Remisi */
-  .grid-cols {
-    display: grid;
-    grid-template-columns: 44px minmax(170px, 1.8fr) minmax(95px, 0.9fr) minmax(135px, 1.2fr) minmax(165px, 1.5fr) minmax(90px, 0.85fr) minmax(85px, 0.8fr) minmax(85px, 0.8fr) minmax(85px, 0.8fr) minmax(92px, 0.85fr) minmax(140px, 1.25fr);
-    min-width: 1220px;
-    align-items: center;
-  }
-
-  .table-header {
-    background-color: var(--navy-dark);
-    color: var(--gold);
-    font-weight: 700;
-    font-size: 11px;
-    padding: 10px 10px;
-    text-align: center;
-    line-height: 1.25;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-
-  .table-header div:nth-child(2),
-  .table-header div:nth-child(4),
-  .table-header div:nth-child(5),
-  .table-header div:nth-child(11) {
-    text-align: left;
-  }
-
-  .table-viewport {
-    overflow: visible;
-  }
-
-  .table-row {
-    padding: 9px 10px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 11.5px;
-    text-align: center;
-  }
-
-  .table-row div {
-    padding: 0 4px;
-    word-wrap: break-word;
-  }
-
-  .table-row div:nth-child(2),
-  .table-row div:nth-child(4),
-  .table-row div:nth-child(5),
-  .table-row div:nth-child(11) {
-    text-align: left;
-  }
-
-  .table-row:nth-child(even) {
-    background-color: var(--row-alt);
-  }
-
-  .col-name {
-    font-weight: 700;
-    color: var(--text-dark);
-  }
-
-  .col-dash {
-    color: #94a3b8;
-    font-weight: 600;
-  }
-
-  .status-green { color: #166534; font-weight: 700; }
-  .status-blue { color: #1e40af; font-weight: 700; }
-  .status-amber { color: #b45309; font-weight: 700; }
-
-  .empty-state {
-    padding: 40px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  footer {
-    background-color: var(--navy-dark);
-    color: #ffffff;
-    text-align: center;
-    padding: 8px 16px;
-    font-size: 11.5px;
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 768px) {
-    header {
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #1e3a8a 0%, var(--bg-mid) 35%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 10px 14px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .header-title h1 {
-      font-size: 16px;
+
+    /* Pola Grid Halus di Background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
     }
-    .header-right {
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
       width: 100%;
-      justify-content: space-between;
+      margin: 0 auto;
+      padding: 40px 20px;
+      flex: 1;
     }
-    .controls-bar {
-      flex-direction: column;
-      align-items: stretch;
-      padding: 8px 12px;
+
+    /* Header Section */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeDown 0.8s ease-out;
+    }
+
+    .badge-instansi {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--accent-gold-light);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
-    .search-wrapper {
-      max-width: 100%;
+
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(59, 130, 246, 0.25));
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: var(--accent-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    .status-controls {
-      flex-wrap: wrap;
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+
+    .datetime-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Grid Tombol Aplikasi */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .app-card {
+      text-decoration: none;
+      color: inherit;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
     }
-    .table-section {
-      margin: 0 12px 10px 12px;
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
-  }
-</style>
+
+    /* Warna Ikon Berbeda Tiap Aplikasi */
+    .ic-surat { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .ic-persediaan { background: linear-gradient(135deg, #059669, #047857); }
+    .ic-arsip { background: linear-gradient(135deg, #d97706, #b45309); }
+    .ic-kerusakan { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+    .ic-kunjungan { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .ic-ciremai { background: linear-gradient(135deg, #0891b2, #0e7490); }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .app-card:hover .arrow-btn {
+      background: var(--accent-gold);
+      color: #0b192c;
+      transform: translateX(3px);
+    }
+
+    .app-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .app-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    footer strong {
+      color: var(--accent-gold-light);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 28px 16px; }
+      .apps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="header-title">
-    <h1>CIREMAI <span style="font-size:15px; font-weight:600; color:#e2e8f0;">— Cek Informasi Remisi dan Integrasi Digital</span></h1>
-    <p>KEMENTERIAN IMIGRASI DAN PEMASYARAKATAN RI &nbsp;|&nbsp; LEMBAGA PEMASYARAKATAN KELAS IIA KUNINGAN</p>
-  </div>
-  <div class="header-right">
-    <div class="sync-badge">
-      <div><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">Live Sync Google Sheets</span></div>
-      <div id="lastUpdateText" style="font-size:10.5px; color:#cbd5e1;">Memuat data...</div>
-    </div>
-    <div class="badge-gratis">LAYANAN GRATIS (RP 0,-)</div>
-  </div>
-</header>
-
-<section class="controls-bar">
-  <div class="search-wrapper">
-    <input type="text" id="searchInput" placeholder="Cari Nama WBP, Program (PB/CB/CMB/CMK), Status, atau Keterangan Remisi...">
-    <button class="clear-btn" id="clearBtn" onclick="resetSearch()">Reset</button>
-  </div>
-  <div class="status-controls">
-    <span id="totalBadge">Total: 0 WBP</span>
-    <span class="pill-indicator" id="scrollIndicator">Auto-Scroll Aktif (Siklus 3 Menit)</span>
-    <button class="btn-action" onclick="fetchLatestData(true)">Segarkan Sekarang</button>
-    <button class="btn-action" onclick="toggleFullscreen()">Layar Penuh (F11)</button>
-  </div>
-</section>
-
-<section class="table-section">
-  <div class="table-scroll-x">
-    <div class="table-header grid-cols">
-      <div>NO</div>
-      <div>NAMA WARGA BINAAN</div>
-      <div>LAMA PIDANA</div>
-      <div>PROGRAM INTEGRASI</div>
-      <div>STATUS PERMOHONAN</div>
-      <div>REMISI</div>
-      <div>TGL 1/3</div>
-      <div>TGL 1/2</div>
-      <div>TGL 2/3</div>
-      <div>TGL EKSPIRASI</div>
-      <div>KETERANGAN REMISI</div>
-    </div>
-    <div class="table-viewport" id="tableViewport">
-      <div id="tableBody"><div class="empty-state">Mengambil & menggabungkan data dari sheet DataWBP dan Remisi...</div></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <b>CIREMAI</b> (Cek Informasi Remisi dan Integrasi Digital) &nbsp;•&nbsp; Sumber Data: Sistem Database Pemasyarakatan (SDP) &nbsp;•&nbsp; <span id="footerSyncInfo">Sinkronisasi Otomatis Tiap 45 Detik</span>
-</footer>
-
-<script>
-  let wbpList = [];
-  let lastDataSignature = "";
-  let isPaused = false;
-  let lastTimestamp = null;
-  let exactScrollTop = 0;
-
-  let currentScrollDurationMs = 180000;
-  let currentScrollMinutesLabel = "3 Menit";
-  let currentRefreshIntervalMs = 45000;
-  let refreshTimerId = null;
-
-  const viewport = document.querySelector(".table-scroll-x");
-  const tableBody = document.getElementById("tableBody");
-  const searchInput = document.getElementById("searchInput");
-  const clearBtn = document.getElementById("clearBtn");
-  const totalBadge = document.getElementById("totalBadge");
-  const scrollIndicator = document.getElementById("scrollIndicator");
-  const syncDot = document.getElementById("syncDot");
-  const syncStatusText = document.getElementById("syncStatusText");
-  const lastUpdateText = document.getElementById("lastUpdateText");
-  const footerSyncInfo = document.getElementById("footerSyncInfo");
-
-  function applyAdaptiveTiming(totalRecords) {
-    const isLargeDataset = totalRecords >= 200;
-    currentScrollDurationMs = isLargeDataset ? 360000 : 180000;
-    currentScrollMinutesLabel = isLargeDataset ? "6 Menit" : "3 Menit";
-
-    const desiredRefreshMs = isLargeDataset ? 60000 : 45000;
-    const refreshSecLabel = isLargeDataset ? "60 Detik (1 Menit)" : "45 Detik";
-    footerSyncInfo.textContent = `Sinkronisasi Otomatis Tiap ${refreshSecLabel}`;
-
-    if (refreshTimerId === null || currentRefreshIntervalMs !== desiredRefreshMs) {
-      currentRefreshIntervalMs = desiredRefreshMs;
-      if (refreshTimerId !== null) clearInterval(refreshTimerId);
-      refreshTimerId = setInterval(() => fetchLatestData(false), currentRefreshIntervalMs);
-    }
-
-    if (!isPaused) {
-      scrollIndicator.textContent = `Auto-Scroll Aktif (Siklus ${currentScrollMinutesLabel})`;
-    }
-  }
-
-  function getStatusClass(statusText) {
-    if (!statusText || statusText === "-") return "col-dash";
-    const s = statusText.toLowerCase();
-    if (s.includes("terbit")) return "status-green";
-    if (s.includes("verifikasi") || s.includes("sidang")) return "status-blue";
-    return "status-amber";
-  }
-
-  function cellDashClass(val) {
-    return (!val || val === "-") ? "col-dash" : "";
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
-  function renderTable(filterText = "") {
-    const query = filterText.trim().toLowerCase();
-    const filtered = wbpList
-      .map((item, idx) => ({ ...item, no: String(idx + 1).padStart(2, "0") }))
-      .filter(item =>
-        item.nama.toLowerCase().includes(query) ||
-        item.program.toLowerCase().includes(query) ||
-        item.status.toLowerCase().includes(query) ||
-        item.pidana.toLowerCase().includes(query) ||
-        item.remisi.toLowerCase().includes(query) ||
-        item.keterangan.toLowerCase().includes(query)
-      );
-
-    totalBadge.textContent = query
-      ? `Ditemukan: ${filtered.length} dari ${wbpList.length} WBP`
-      : `Total: ${wbpList.length} WBP`;
-
-    if (filtered.length === 0) {
-      tableBody.innerHTML = query
-        ? `<div class="empty-state">
-             Data Warga Binaan dengan kata kunci "<b>${escapeHtml(filterText)}</b>" tidak ditemukan.
-             <div style="margin-top: 10px; font-size: 13.5px; color: #475569;">
-               Jika ingin mengecek <b>Program Integrasi</b>, silakan menghubungi <b>Staf Bimkemaswat</b>.<br>
-               Jika ingin mengecek <b>Remisi</b>, silakan menghubungi <b>Staf Registrasi</b>.
-             </div>
-           </div>`
-        : `<div class="empty-state">
-             Belum ada data pada sheet <b>DataWBP</b> maupun <b>Remisi</b>.
-             <div style="margin-top: 10px; font-size: 13.5px; color: #475569;">
-               Jika ingin mengecek <b>Program Integrasi</b>, silakan menghubungi <b>Staf Bimkemaswat</b>.<br>
-               Jika ingin mengecek <b>Remisi</b>, silakan menghubungi <b>Staf Registrasi</b>.
-             </div>
-           </div>`;
-      return;
-    }
-
-    const prevScroll = exactScrollTop;
-
-    tableBody.innerHTML = filtered.map(item => `
-      <div class="table-row grid-cols">
-        <div>${item.no}</div>
-        <div class="col-name">${escapeHtml(item.nama)}</div>
-        <div class="${cellDashClass(item.pidana)}">${escapeHtml(item.pidana)}</div>
-        <div class="${cellDashClass(item.program)}">${escapeHtml(item.program)}</div>
-        <div class="${getStatusClass(item.status)}">${escapeHtml(item.status)}</div>
-        <div class="${cellDashClass(item.remisi)}" style="font-weight:700; color:${item.remisi === '-' ? '#94a3b8' : '#1e40af'};">${escapeHtml(item.remisi)}</div>
-        <div class="${cellDashClass(item.tgl13)}">${escapeHtml(item.tgl13)}</div>
-        <div class="${cellDashClass(item.tgl12)}">${escapeHtml(item.tgl12)}</div>
-        <div class="${cellDashClass(item.tgl23)}">${escapeHtml(item.tgl23)}</div>
-        <div class="${cellDashClass(item.tglEkspirasi)}">${escapeHtml(item.tglEkspirasi)}</div>
-        <div class="${cellDashClass(item.keterangan)}">${escapeHtml(item.keterangan)}</div>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="badge-instansi">
+        <i class="fa-solid fa-shield-halved"></i> Kementerian Imigrasi dan Pemasyarakatan
       </div>
-    `).join("");
+      <div class="logo-wrap">
+        <i class="fa-solid fa-building-shield"></i>
+      </div>
+      <h1>Portal Tata Usaha<br>Lapas Kelas IIA Kuningan</h1>
+      <p class="subtitle">
+        Pusat layanan digital terpadu Subbagian Tata Usaha untuk mendukung administrasi yang cepat, transparan, dan modern.
+      </p>
+      <div class="datetime-bar">
+        <i class="fa-regular fa-clock" style="color: var(--accent-gold);"></i>
+        <span id="live-clock">Memuat waktu...</span>
+      </div>
+    </header>
 
-    const maxScroll = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
-    exactScrollTop = Math.min(prevScroll, maxScroll);
-    viewport.scrollTop = exactScrollTop;
-  }
+    <!-- KUMPULAN TOMBOL APLIKASI -->
+    <!-- CARA GANTI LINK: Ubah teks di dalam href="PASTE_LINK_DISINI" dengan URL aplikasi Anda -->
+    <main class="apps-grid">
 
-  function fetchLatestData(manual = false) {
-    syncDot.classList.add("syncing");
-    if (manual) syncStatusText.textContent = "Menyinkronkan...";
+      <!-- 1. Aplikasi Penomoran Surat -->
+      <a href="https://GANTI_DENGAN_LINK_PENOMORAN_SURAT" target="_blank" rel="noopener noreferrer" class="app-card">
+        <div class="card-top">
+          <div class="app-icon ic-surat">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <div class="app-title">Penomoran Surat</div>
+          <div class="app-desc">Layanan registrasi dan penomoran surat dinas otomatis secara terpusat.</div>
+        </div>
+      </a>
 
-    if (typeof google !== "undefined" && google.script && google.script.run) {
-      google.script.run
-        .withSuccessHandler(function(res) {
-          syncDot.classList.remove("syncing");
-          if (res && res.status === "ok") {
-            syncStatusText.textContent = "Live Sync Google Sheets";
-            lastUpdateText.textContent = "Update: " + res.updatedAt;
+      <!-- 2. Aplikasi Persediaan -->
+      <a href="https://GANTI_DENGAN_LINK_PERSEDIAAN" target="_blank" rel="noopener noreferrer" class="app-card">
+        <div class="card-top">
+          <div class="app-icon ic-persediaan">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+          <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <div class="app-title">Aplikasi Persediaan</div>
+          <div class="app-desc">Sistem permintaan dan monitoring stok ATK serta perlengkapan kebersihan.</div>
+        </div>
+      </a>
 
-            const newSignature = JSON.stringify(res.data);
-            if (newSignature !== lastDataSignature) {
-              lastDataSignature = newSignature;
-              wbpList = res.data;
-              applyAdaptiveTiming(wbpList.length);
-              renderTable(searchInput.value);
-            }
-          } else {
-            syncStatusText.textContent = "Gangguan Sheet";
-            lastUpdateText.textContent = res ? res.message : "Gagal membaca data";
-          }
-        })
-        .withFailureHandler(function() {
-          syncDot.classList.remove("syncing");
-          syncStatusText.textContent = "Koneksi Terputus";
-          lastUpdateText.textContent = "Mencoba ulang otomatis...";
-        })
-        .getWbpData();
+      <!-- 3. Aplikasi Arsip -->
+      <a href="https://GANTI_DENGAN_LINK_ARSIP" target="_blank" rel="noopener noreferrer" class="app-card">
+        <div class="card-top">
+          <div class="app-icon ic-arsip">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+          <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <div class="app-title">Aplikasi Arsip</div>
+          <div class="app-desc">Pengarsipan dokumen digital tata usaha yang tertata rapi dan mudah dicari.</div>
+        </div>
+      </a>
+
+      <!-- 4. Aplikasi Laporan Kerusakan Fasilitas Umum -->
+      <a href="https://GANTI_DENGAN_LINK_LAPORAN_KERUSAKAN" target="_blank" rel="noopener noreferrer" class="app-card">
+        <div class="card-top">
+          <div class="app-icon ic-kerusakan">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <div class="app-title">Laporan Kerusakan Fasilitas</div>
+          <div class="app-desc">Pelaporan cepat sarana dan fasilitas umum untuk tindak lanjut pemeliharaan.</div>
+        </div>
+      </a>
+
+      <!-- 5. Aplikasi Pengawas Kunjungan -->
+      <a href="https://GANTI_DENGAN_LINK_PENGAWAS_KUNJUNGAN" target="_blank" rel="noopener noreferrer" class="app-card">
+        <div class="card-top">
+          <div class="app-icon ic-kunjungan">
+            <i class="fa-solid fa-users-viewfinder"></i>
+          </div>
+          <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <div class="app-title">Pengawas Kunjungan</div>
+          <div class="app-desc">Pemantauan jadwal, durasi, dan ketertiban layanan kunjungan masyarakat.</div>
+        </div>
+      </a>
+
+      <!-- 6. Aplikasi Ciremai -->
+      <a href="https://GANTI_DENGAN_LINK_CIREMAI" target="_blank" rel="noopener noreferrer" class="app-card">
+        <div class="card-top">
+          <div class="app-icon ic-ciremai">
+            <i class="fa-solid fa-mountain-sun"></i>
+          </div>
+          <div class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <div class="app-title">Aplikasi Ciremai</div>
+          <div class="app-desc">Layanan informasi digital remisi dan progres usulan integrasi warga binaan.</div>
+        </div>
+      </a>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; <span id="year"></span> <strong>Lapas Kelas IIA Kuningan</strong> &bull; Kode Satker WP.11.PAS.8 &bull; Subbagian Tata Usaha
+  </footer>
+
+  <!-- Script Jam & Tahun Real-Time -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function updateClock() {
+      const now = new Date();
+      const options = { 
+        weekday: 'long', 
+        day: 'numeric', 
+        month: 'long', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      document.getElementById('live-clock').textContent = 
+        now.toLocaleDateString('id-ID', options).replace(' pukul ', ' • ') + ' WIB';
     }
-  }
-
-  function autoScrollLoop(timestamp) {
-    if (!lastTimestamp) lastTimestamp = timestamp;
-    const delta = timestamp - lastTimestamp;
-    lastTimestamp = timestamp;
-
-    const maxScroll = viewport.scrollHeight - viewport.clientHeight;
-    if (!isPaused && maxScroll > 0) {
-      const speedPxPerMs = maxScroll / currentScrollDurationMs;
-      exactScrollTop += speedPxPerMs * delta;
-
-      if (exactScrollTop >= maxScroll) {
-        exactScrollTop = 0;
-      }
-      viewport.scrollTop = exactScrollTop;
-    } else {
-      exactScrollTop = viewport.scrollTop;
-    }
-
-    requestAnimationFrame(autoScrollLoop);
-  }
-
-  function updatePauseState(paused, reason = "") {
-    isPaused = paused;
-    if (paused) {
-      scrollIndicator.textContent = reason || "Auto-Scroll Dijeda";
-      scrollIndicator.classList.add("paused");
-    } else {
-      scrollIndicator.textContent = `Auto-Scroll Aktif (Siklus ${currentScrollMinutesLabel})`;
-      scrollIndicator.classList.remove("paused");
-    }
-  }
-
-  searchInput.addEventListener("input", (e) => {
-    const val = e.target.value;
-    clearBtn.style.display = val ? "block" : "none";
-    renderTable(val);
-    viewport.scrollTop = 0;
-    exactScrollTop = 0;
-    if (val.trim() !== "") {
-      updatePauseState(true, "Mode Pencarian Aktif");
-    } else {
-      updatePauseState(false);
-    }
-  });
-
-  function resetSearch() {
-    searchInput.value = "";
-    clearBtn.style.display = "none";
-    renderTable("");
-    viewport.scrollTop = 0;
-    exactScrollTop = 0;
-    updatePauseState(false);
-  }
-
-  viewport.addEventListener("mouseenter", () => {
-    if (!searchInput.value) updatePauseState(true, "Dijeda (Kursor di Tabel)");
-  });
-  viewport.addEventListener("mouseleave", () => {
-    if (!searchInput.value) updatePauseState(false);
-  });
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen();
-    }
-  }
-
-  applyAdaptiveTiming(0);
-  fetchLatestData();
-  requestAnimationFrame(autoScrollLoop);
-</script>
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
